@@ -1,0 +1,4 @@
+import { jsxs as _jsxs, jsx as _jsx } from "react/jsx-runtime";
+export default function Footer() {
+    return (_jsx("footer", { className: "border-t border-slate-200 bg-white relative z-20 shadow-[0_-2px_10px_rgba(2,6,10,0.20)]", children: _jsxs("div", { className: "max-w-6xl mx-auto px-4 md:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2", children: [_jsxs("div", { className: "text-xs text-slate-600", children: ["\u00A9 ", new Date().getFullYear(), " LaunchOps \u2022 Built by Ralph Higby"] }), _jsxs("div", { className: "text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1", children: [_jsx("a", { className: "hover:text-slate-900", href: "https://rhigby.com", target: "_blank", rel: "noreferrer", children: "rhigby.com" }), _jsx("span", { className: "text-slate-300", children: "\u2022" }), _jsx("a", { className: "hover:text-slate-900", href: "mailto:ralph@rhigby.com", children: "Contact" })] })] }) }));
+}

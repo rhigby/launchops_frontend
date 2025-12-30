@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer utilities {
+  .shadow-right {
+    box-shadow: 6px 0 18px rgba(2, 6, 23, 0.18);
+  }
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+
+  html {
+    font-size: 105.5%; /* 18px instead of 16px (~12.5% base bump) */
+  }
+
+  body {
+    @apply bg-slate-600 text-slate-900 antialiased;
+    line-height: 1.6; /* improves readability with larger text */
+      background: #e7ebf3;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+  }
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  border-right: 1px solid rgba(0,0,0,0.08);
+  background: #fff;
+  box-shadow: 2px 0 8px rgba(2, 6, 23, 0.08);
+}
+
+.content {
+  min-width: 0;
+  padding: 18px; /* slight bump to match font increase */
+  background: #cbd5e1;
+}
+
+/* Mobile top bar hidden on desktop */
+.topbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, 0.40);
+}
+
+.topbar-title {
+  font-weight: 700;
+}
+
+.icon-btn {
+  border: 0;
+  background: transparent;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1.125rem; /* scales with base font */
+  cursor: pointer;
+}
+
+.nav {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+}
+
+.nav-link {
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav-link.active {
+  background: rgba(0,0,0,0.06);
+  font-weight: 600;
+}
+
+/* Drawer (mobile) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 40;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(86vw, 340px); /* slightly wider for larger text */
+  background: #fff;
+  transform: translateX(-100%);
+  transition: transform 180ms ease;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-right: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 8px 0 24px rgba(2, 6, 23, 0.18);
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  height: 56px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.drawer-title {
+  font-weight: 700;
+}
+
+.footer {
+  box-shadow: 0 -2px 8px rgba(2, 6, 23, 0.12);
+}
+
+/* Responsive switch */
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    display: flex;
+  }
+
+  .content {
+    padding: 14px;
+  }
+  html {
+    font-size: 100%; /* 18px instead of 16px (~12.5% base bump) */
+  }
+  body {
+    line-height: 1.5; /* improves readability with larger text */
+  }
+}
